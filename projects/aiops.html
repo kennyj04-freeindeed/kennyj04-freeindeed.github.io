@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIOps case study</title>
+<meta name="claude:search" content="A case study on AI-assisted network engineering: using an AI coding agent as an engineering partner across AWS, Azure, zero-trust and firewall work inside guardrails of read-only diagnosis, pre-flight checks, human approval, snapshots and verification. Includes a loop diagram and a sample pre-flight table. Part of a network engineer's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="../index.html">Kenny Johnson</a>
+    <div class="links"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></div>
+  </div>
+</nav>
+<main>
+<header class="case-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <div class="kind">AI-assisted engineering</div>
+    <h1>AIOps: AI-assisted network engineering</h1>
+    <p class="lede">I use an AI coding agent as an engineering partner across my daily work in AWS, Azure, zero trust and firewalls. It does the legwork of large tasks, inside guardrails that keep every change reviewed, reversible and verified.</p>
+    <div class="meta"><span>Role: designed the workflow and guardrails</span><span class="pills"><span class="pill">AI agents</span><span class="pill">Python</span><span class="pill">PowerShell</span><span class="pill">AWS SSM</span><span class="pill">Azure Run Command</span></span></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats glance">
+      <div class="stat"><b>2</b><span>human gates on every change: approve the change, approve what gets posted</span></div>
+      <div class="stat"><b>3–7 min</b><span>for a typical task that used to take about 30</span></div>
+      <div class="stat"><b>4–5 min</b><span>to trace an Azure routing issue that would have taken 20–30</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:8px">
+  <article class="wrap case">
+    <h2>What I mean by AIOps</h2>
+    <p>In most job posts, AIOps means machine learning on monitoring data. My version is hands-on: an AI agent that works alongside me in the cloud and network tooling I already use, and that does the research, scripting and checking of big engineering tasks while I make the decisions.</p>
+    <p>The speed is the easy part. What makes it safe in production is the set of rules it works under.</p>
+
+    <h2>The guarded loop</h2>
+    <figure class="figure">
+      <div class="scroll">
+      <svg viewBox="0 0 760 250" role="img" aria-label="The loop: a request leads to read-only diagnosis, then a pre-flight of checks, changes and rollback, then my approval. The change runs with a before-state snapshot, is verified from the user's point of view, and ends with a post-flight report and drafted ticket note that I approve before anything is posted.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="hotfill"/></marker></defs>
+        <path class="hot" marker-end="url(#ar)" d="M160 60 H192 M352 60 H384 M544 60 H576 M656 84 V148 M576 172 H546 M384 172 H354 M192 172 H162"/>
+        <rect class="box" x="20" y="36" width="140" height="48" rx="8"/><text x="90" y="57" text-anchor="middle">request</text><text class="soft" x="90" y="74" text-anchor="middle">ticket or idea</text>
+        <rect class="box" x="194" y="36" width="158" height="48" rx="8"/><text x="273" y="57" text-anchor="middle">diagnose</text><text class="soft" x="273" y="74" text-anchor="middle">read-only</text>
+        <rect class="box" x="386" y="36" width="158" height="48" rx="8"/><text x="465" y="57" text-anchor="middle">pre-flight</text><text class="soft" x="465" y="74" text-anchor="middle">change + rollback</text>
+        <rect class="box" x="578" y="36" width="160" height="48" rx="8" style="stroke:var(--accent);stroke-width:2.5"/><text x="658" y="57" text-anchor="middle" style="font-weight:600">I approve</text><text class="soft" x="658" y="74" text-anchor="middle">this change only</text>
+        <rect class="box" x="578" y="150" width="160" height="48" rx="8"/><text x="658" y="171" text-anchor="middle">change</text><text class="soft" x="658" y="188" text-anchor="middle">snapshot first</text>
+        <rect class="box" x="386" y="150" width="158" height="48" rx="8"/><text x="465" y="171" text-anchor="middle">verify</text><text class="soft" x="465" y="188" text-anchor="middle">as the user</text>
+        <rect class="box" x="194" y="150" width="158" height="48" rx="8"/><text x="273" y="171" text-anchor="middle">post-flight</text><text class="soft" x="273" y="188" text-anchor="middle">report + draft</text>
+        <rect class="box" x="20" y="150" width="140" height="48" rx="8" style="stroke:var(--accent);stroke-width:2.5"/><text x="90" y="171" text-anchor="middle" style="font-weight:600">I approve</text><text class="soft" x="90" y="188" text-anchor="middle">before posting</text>
+        <text class="soft" x="380" y="234" text-anchor="middle">the agent does the work; I own every decision</text>
+      </svg>
+      </div>
+      <figcaption>Two human gates: nothing changes without my approval of that exact change, and nothing is posted to a ticket, chat or wiki until I've approved the exact text.</figcaption>
+    </figure>
+
+    <h2>The rules it works under</h2>
+    <ul>
+      <li><strong>Report before you change.</strong> Diagnosis is read-only. The change comes back as an exact proposal, and each approval covers that change and nothing else.</li>
+      <li><strong>Every pre-flight is a table</strong> of checks, changes and rollback steps, so I can approve it at a glance.</li>
+      <li><strong>Snapshot, then change.</strong> Scripted changes save the before-state and ship with a rollback switch. Multi-step scripts stop at the first error.</li>
+      <li><strong>Never assume a failed step did nothing.</strong> After an interrupted create, audit what exists before trying again.</li>
+      <li><strong>New IP space needs an explicit yes</strong>, with the range, zone, route table and proof that the range is free.</li>
+      <li><strong>Drafts before posting.</strong> Ticket comments, emails and wiki edits are shown in full and posted only after I approve the text.</li>
+      <li><strong>Secrets stay in managed stores</strong>, never in chat or in plain files.</li>
+      <li><strong>Persistent memory</strong> of decisions, gotchas and system facts, so the same thing never gets rediscovered twice.</li>
+    </ul>
+
+    <h3 style="margin-top:24px">Sample pre-flight (illustrative)</h3>
+    <div class="scroll" style="margin-top:10px">
+      <table class="stack">
+        <thead><tr><th>Step</th><th>Check or change</th><th>Rollback</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Step">Check</td><td data-l="Check or change">Target subnet is in use and reachable from the connector pair</td><td data-l="Rollback">None (read-only)</td></tr>
+          <tr><td data-l="Step">Check</td><td data-l="Check or change">No existing app already covers this hostname</td><td data-l="Rollback">None (read-only)</td></tr>
+          <tr><td data-l="Step">Change</td><td data-l="Check or change">Create a private app scoped to the in-use subnets on that pair</td><td data-l="Rollback">Delete the app by name</td></tr>
+          <tr><td data-l="Step">Change</td><td data-l="Check or change">Add the app to the access rule for the requesting group</td><td data-l="Rollback">Restore the saved rule</td></tr>
+          <tr><td data-l="Step">Verify</td><td data-l="Check or change">Port test from a laptop running the client</td><td data-l="Rollback">Roll back both changes if it fails</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Tools built along the way</h2>
+    <p>Repeated work became tools. Together they form an internal toolkit with a command line and a local web console, built with the agent and covered by automated tests:</p>
+    <ul>
+      <li><strong>Path tracer.</strong> Given a user and a server name, it checks every hop: zero-trust app, connector health, access rule, cloud security group or NSG, and route table.</li>
+      <li><strong>Log puller.</strong> One query across zero-trust events, cloud flow logs and platform logs, filtered by user, IP and time.</li>
+      <li><strong>Login check and ticket helper.</strong> Confirms every credential works before a task starts, and drafts ticket notes for approval.</li>
+    </ul>
+
+    <h2>Where it showed up</h2>
+    <p>Much of the work on this site ran through this loop: the zero-trust rollout's app and rule changes, the <a href="multicloud-backbone.html">multicloud backbone's cost model</a> built from published price APIs, and fleet-wide checks across hundreds of cloud servers through AWS SSM and Azure Run Command. See the <a href="zero-trust.html">zero-trust case study</a> for the largest example.</p>
+
+    <h2>Results</h2>
+    <ul>
+      <li>A typical task that used to take about 30 minutes now takes 3 to 7, with a fuller paper trail than manual work.</li>
+      <li>I recently tracked down an Azure routing issue in 4 to 5 minutes that would have taken 20 to 30 by hand.</li>
+      <li>Changes go through a pre-flight, an approval, a snapshot and a verification, which leaves a fuller paper trail than manual work.</li>
+    </ul>
+
+    <h2>Lessons</h2>
+    <ul>
+      <li>The agent's speed only pays off when the guardrails are explicit. Writing them down came before anything else.</li>
+      <li>Approval has to be per change. "Go ahead and build it" is not approval to post, delete or touch something new.</li>
+      <li>Memory matters as much as intelligence. Most wasted time came from rediscovering a fact we already knew.</li>
+    </ul>
+
+    <nav class="next" aria-label="More projects">
+      <a href="sd-wan.html"><span>← Previous</span>MPLS → SD-WAN</a>
+      <a class="fwd" href="../index.html#projects"><span>Back →</span>All projects</a>
+    </nav>
+  </article>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap"><div><strong>Open to remote cloud network engineering roles.</strong></div><div><a href="https://www.linkedin.com/in/kennyjohnson-cloudnetwork/">LinkedIn</a> · <a href="mailto:kennyj04@gmail.com">kennyj04@gmail.com</a></div></div>
+</footer>
+</body>
+</html>

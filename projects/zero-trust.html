@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-trust case study</title>
+<meta name="claude:search" content="A case study on replacing 64 legacy VPNs with one zero-trust remote access client. It covers overlapping private IP space, per-segment connector pairs, a two-phase migration and the results, with a before-and-after network diagram. Part of a network engineer's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="../index.html">Kenny Johnson</a>
+    <div class="links"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></div>
+  </div>
+</nav>
+<main>
+<header class="case-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <div class="kind">zero trust · remote access</div>
+    <h1>64 VPNs → one zero-trust client</h1>
+    <p class="lede">A multi-brand SaaS company had grown by acquisition into dozens of separate VPNs. I owned the move to a single zero-trust client, from architecture through cutover.</p>
+    <div class="meta"><span>Role: owned end to end</span><span class="pills"><span class="pill">Netskope Private Access</span><span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">on-prem</span><span class="pill">SAML · SCIM</span></span></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats glance">
+      <div class="stat"><b>64 → 1</b><span>VPNs replaced by one client</span></div>
+      <div class="stat"><b>~12</b><span>acquired brands brought onto one access model</span></div>
+      <div class="stat"><b>3</b><span>environments reached: AWS, Azure, data centers</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:8px">
+  <article class="wrap case">
+    <h2>The problem</h2>
+    <p>Every acquisition arrived with its own remote access. By the time I took this on there were 64 separate VPNs on two different platforms, and an employee who supported several brands carried several clients and switched between them all day.</p>
+    <p>That sprawl cost more than convenience. Each server was another internet-facing login to patch and watch, another place to remove a departing user, and another full-tunnel client that dragged all of a laptop's traffic through a data center to reach one app.</p>
+
+    <h2>Constraints</h2>
+    <ul>
+      <li><strong>Overlapping private IP space.</strong> Brands had built their networks independently, so the same private ranges were reused across many networks. A single routed design was impossible, and renumbering production was off the table.</li>
+      <li><strong>Hybrid reach.</strong> Apps lived in many AWS accounts and VPCs, in Azure, and in on-prem data centers reached over site-to-site tunnels.</li>
+      <li><strong>No disruption.</strong> Hundreds of remote users had to keep working through the cutover, brand by brand.</li>
+      <li><strong>Coexistence.</strong> Full-tunnel legacy clients capture traffic the new client needs, so both had to run side by side during migration.</li>
+    </ul>
+
+    <h2>Architecture</h2>
+    <figure class="figure">
+      <div class="scroll">
+      <svg viewBox="0 0 760 290" role="img" aria-label="Before: a laptop runs several VPN clients into brand networks whose address ranges overlap. After: one client connects to a zero-trust broker, which reaches a connector pair inside each network segment, so overlapping ranges never meet.">
+        <text x="20" y="26" style="font-weight:600">Before</text>
+        <path class="cold" d="M110 145 L170 72 M110 145 L170 147 M110 145 L170 222"/>
+        <rect class="box" x="20" y="120" width="90" height="50" rx="8"/>
+        <text x="65" y="142" text-anchor="middle">laptop</text>
+        <text class="soft" x="65" y="160" text-anchor="middle">3+ clients</text>
+        <rect class="box" x="170" y="50" width="150" height="44" rx="8"/><text x="245" y="77" text-anchor="middle">VPN · brand A</text>
+        <rect class="box" x="170" y="125" width="150" height="44" rx="8"/><text x="245" y="152" text-anchor="middle">VPN · brand B</text>
+        <rect class="box" x="170" y="200" width="150" height="44" rx="8"/><text x="245" y="227" text-anchor="middle">VPN · brand C</text>
+        <path class="bad" d="M328 56 h10 v182 h-10"/>
+        <text x="245" y="272" text-anchor="middle" style="fill:var(--bad)">same private ranges reused</text>
+
+        <path d="M372 20 V270" stroke="var(--rule)" stroke-width="1.5"/>
+
+        <text x="400" y="26" style="font-weight:600">After</text>
+        <path class="hot" d="M490 145 H530 M620 145 L660 72 M620 145 L660 147 M620 145 L660 222"/>
+        <rect class="box" x="400" y="120" width="90" height="50" rx="8"/>
+        <text x="445" y="142" text-anchor="middle">laptop</text>
+        <text class="soft" x="445" y="160" text-anchor="middle">1 client</text>
+        <rect class="box" x="530" y="120" width="90" height="50" rx="8" style="stroke:var(--accent)"/>
+        <text x="575" y="142" text-anchor="middle">ZTNA</text>
+        <text class="soft" x="575" y="160" text-anchor="middle">broker</text>
+        <rect class="box" x="660" y="50" width="88" height="44" rx="8"/><text x="704" y="77" text-anchor="middle">pair A</text>
+        <rect class="box" x="660" y="125" width="88" height="44" rx="8"/><text x="704" y="152" text-anchor="middle">pair B</text>
+        <rect class="box" x="660" y="200" width="88" height="44" rx="8"/><text x="704" y="227" text-anchor="middle">pair C</text>
+        <text class="soft" x="575" y="272" text-anchor="middle">apps by name, per segment</text>
+      </svg>
+      </div>
+      <figcaption>Each brand network gets its own connector pair, placed inside that network, so traffic is only ever routed locally. Overlapping ranges never meet, and nothing had to be renumbered.</figcaption>
+    </figure>
+
+    <h2>What I built</h2>
+    <ol>
+      <li><strong>Apps by name, not by route.</strong> Private apps are defined by hostname, scoped down to the subnets actually in use, and served by the connector pair inside that segment. When two brands use the same range, each request still lands in the right network.</li>
+      <li><strong>Connector pairs per segment, sized from real load.</strong> I placed redundant pairs in each AWS hub, each Azure region and the data centers, with staggered auto-update groups so one member always stays up. I sized them from 30 days of measured VPN traffic, with a growth table that shows when to add capacity.</li>
+      <li><strong>Two-phase migration.</strong> Phase 1 mirrored each VPN server's existing reach, so a brand's clients could be retired fast without a full app inventory first. Phase 2 tightens access to per-app least privilege.</li>
+      <li><strong>Identity-driven policy.</strong> Access rules key on directory groups synced through SAML and SCIM, so leaving the company or changing teams updates access everywhere at once.</li>
+      <li><strong>Clean coexistence.</strong> Split-tunnel exclusions on the legacy clients and DNS steering limited to internal zones (never public parent domains) let both clients run during cutover.</li>
+      <li><strong>Contractor access without a client.</strong> Browser-based access through a branded portal for third parties who can't install software.</li>
+      <li><strong>Prove it from the user's seat.</strong> Every change was verified by a reachability test from a real laptop running the client, not just from the console.</li>
+    </ol>
+
+    <h2>Results</h2>
+    <ul>
+      <li>64 VPNs consolidated into one zero-trust client, covering AWS, Azure and on-prem.</li>
+      <li>Access moved from "on the network" to "allowed to this app", driven by directory groups.</li>
+      <li>Far fewer internet-facing VPN logins to patch, monitor and defend.</li>
+      <li>One client and one sign-in for employees who work across brands.</li>
+    </ul>
+
+    <h2>Lessons</h2>
+    <ul>
+      <li>Overlapping address space is a design input, not a blocker. Push the connector to the network instead of pulling the network to a hub.</li>
+      <li>Snapshot the before-state of every scripted change and ship a rollback with it. That's what made a fast cutover safe.</li>
+    </ul>
+
+    <nav class="next" aria-label="More projects">
+      <a href="../index.html#projects"><span>← Back</span>All projects</a>
+      <a class="fwd" href="multicloud-backbone.html"><span>Next →</span>Private multicloud backbone</a>
+    </nav>
+  </article>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap"><div><strong>Open to remote cloud network engineering roles.</strong></div><div><a href="https://www.linkedin.com/in/kennyjohnson-cloudnetwork/">LinkedIn</a> · <a href="mailto:kennyj04@gmail.com">kennyj04@gmail.com</a></div></div>
+</footer>
+</body>
+</html>

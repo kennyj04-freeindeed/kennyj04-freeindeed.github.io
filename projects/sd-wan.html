@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SD-WAN case study</title>
+<meta name="claude:search" content="A case study on replacing a carrier MPLS network with SD-WAN for a global industrial distributor: building the business case, winning funding and leading the migration to CloudGenix, now Prisma SD-WAN. Includes a before-and-after WAN diagram. Part of a network engineer's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="../index.html">Kenny Johnson</a>
+    <div class="links"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></div>
+  </div>
+</nav>
+<main>
+<header class="case-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <div class="kind">WAN · earlier career</div>
+    <h1>MPLS → SD-WAN for a global distributor</h1>
+    <p class="lede">As a consultant embedded with a global industrial distributor, I proposed replacing its carrier MPLS network with SD-WAN, won management approval and funding, and led the migration.</p>
+    <div class="meta"><span>Role: proposed, championed and led</span><span class="pills"><span class="pill">CloudGenix (now Prisma SD-WAN)</span><span class="pill">MPLS</span><span class="pill">Cisco</span></span></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats glance">
+      <div class="stat"><b>130+</b><span>sites on the carrier MPLS network</span></div>
+      <div class="stat"><b>~3 months</b><span>from the first pilot branch to the last cutover</span></div>
+      <div class="stat"><b>Lower cost</b><span>with better performance and visibility than MPLS</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:8px">
+  <article class="wrap case">
+    <h2>The problem</h2>
+    <p>The company ran its branch network on carrier MPLS in a hub-and-spoke design. Every branch's internet and SaaS traffic was hauled back to a central site before it went anywhere, the contract was expensive for the bandwidth it delivered, and there was little visibility into how applications performed across it.</p>
+
+    <h2>Making the case</h2>
+    <p>This one started as my idea, not a ticket. I vetted the vendor and saw the value for the business, then set up a meeting and a proof of concept with management. The project was approved and funded.</p>
+
+    <h2>Architecture</h2>
+    <figure class="figure">
+      <div class="scroll">
+      <svg viewBox="0 0 760 270" role="img" aria-label="Before: branches connect only to the data center over carrier MPLS, and internet traffic is backhauled through it. After: each branch has an SD-WAN appliance on broadband and other transports, choosing a path per application and breaking out to the internet locally.">
+        <text x="20" y="26" style="font-weight:600">Before: carrier MPLS</text>
+        <path class="cold" d="M90 85 L190 150 M90 215 L190 170 M290 160 L320 160"/>
+        <rect class="box" x="20" y="62" width="140" height="44" rx="8"/><text x="90" y="89" text-anchor="middle">branch</text>
+        <rect class="box" x="20" y="192" width="140" height="44" rx="8"/><text x="90" y="219" text-anchor="middle">branch</text>
+        <rect class="box" x="190" y="136" width="100" height="48" rx="8"/><text x="240" y="158" text-anchor="middle">hub site</text><text class="soft" x="240" y="175" text-anchor="middle">backhaul</text>
+        <text class="soft" x="300" y="148" text-anchor="start">→ internet</text>
+
+        <path d="M372 20 V250" stroke="var(--rule)" stroke-width="1.5"/>
+
+        <text x="400" y="26" style="font-weight:600">After: SD-WAN overlay</text>
+        <path class="hot" d="M540 85 L640 150 M540 215 L640 170"/>
+        <path class="cold" d="M470 62 V40 M470 236 V258"/>
+        <text class="soft" x="480" y="45">internet, locally</text>
+        <rect class="box" x="400" y="62" width="140" height="44" rx="8" style="stroke:var(--accent)"/><text x="470" y="83" text-anchor="middle">branch</text><text class="soft" x="470" y="99" text-anchor="middle">SD-WAN edge</text>
+        <rect class="box" x="400" y="192" width="140" height="44" rx="8" style="stroke:var(--accent)"/><text x="470" y="213" text-anchor="middle">branch</text><text class="soft" x="470" y="229" text-anchor="middle">SD-WAN edge</text>
+        <rect class="box" x="640" y="136" width="105" height="48" rx="8"/><text x="692" y="158" text-anchor="middle">data center</text><text class="soft" x="692" y="175" text-anchor="middle">apps</text>
+        <text x="590" y="130" text-anchor="middle" style="fill:var(--accent)">best path</text>
+        <text x="590" y="205" text-anchor="middle" style="fill:var(--accent)">per app</text>
+      </svg>
+      </div>
+      <figcaption>MPLS forced every branch through one hub. The SD-WAN edge picks the best available path for each application and sends internet traffic out locally.</figcaption>
+    </figure>
+
+    <h2>What I led</h2>
+    <ul>
+      <li>Vetted CloudGenix, ran the proof of concept for management, and led the move to it. Its app-aware path selection chooses among the transports at each branch under central policy.</li>
+      <li>Ran the migration in about three months. It started with a few smaller branches, then the Houston flagship office where I was based.</li>
+      <li>From there we shipped an SD-WAN appliance to each location and walked every branch through the switch by phone. I traveled to 15–20% of the sites and cut them over in person.</li>
+      <li>All of it ran alongside ongoing wired and wireless engineering and Cisco firewall work for the same client.</li>
+    </ul>
+
+    <h2>Results</h2>
+    <ul>
+      <li>The carrier MPLS network was replaced by SD-WAN, lowering cost and improving performance and visibility across the branch network.</li>
+    </ul>
+
+    <h2>Lessons</h2>
+    <ul>
+      <li>The best network projects often start as a business case, not a ticket. Being the person who proposed it meant owning it end to end.</li>
+      <li>Branch networking taught me what makes a network practical to run, and I carry that into every cloud design.</li>
+    </ul>
+
+    <nav class="next" aria-label="More projects">
+      <a href="multicloud-backbone.html"><span>← Previous</span>Private multicloud backbone</a>
+      <a class="fwd" href="aiops.html"><span>Next →</span>AIOps: AI-assisted network engineering</a>
+    </nav>
+  </article>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap"><div><strong>Open to remote cloud network engineering roles.</strong></div><div><a href="https://www.linkedin.com/in/kennyjohnson-cloudnetwork/">LinkedIn</a> · <a href="mailto:kennyj04@gmail.com">kennyj04@gmail.com</a></div></div>
+</footer>
+</body>
+</html>

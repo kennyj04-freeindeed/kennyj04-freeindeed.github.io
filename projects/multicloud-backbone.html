@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multicloud backbone case study</title>
+<meta name="claude:search" content="A case study on joining Azure and AWS over private links through a Megaport cloud router and virtual cross connects, instead of IPsec over the internet. It covers the design, the cost model and lessons, with a network diagram. Part of a network engineer's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="../index.html">Kenny Johnson</a>
+    <div class="links"><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></div>
+  </div>
+</nav>
+<main>
+<header class="case-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <div class="kind">multicloud interconnect</div>
+    <h1>Private multicloud backbone</h1>
+    <p class="lede">Azure and AWS talking over private links through a Megaport cloud router, not IPsec over the internet. I designed it, built the cost model that justified it, and brought it live.</p>
+    <div class="meta"><span>Role: designed and built</span><span class="pills"><span class="pill">Megaport MCR · VXC</span><span class="pill">Azure ExpressRoute</span><span class="pill">AWS Direct Connect</span><span class="pill">BGP</span><span class="pill">DNS</span></span></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats glance">
+      <div class="stat"><b>0</b><span>public internet hops between clouds</span></div>
+      <div class="stat"><b>Multi-Gbps</b><span>private virtual cross connects per cloud</span></div>
+      <div class="stat"><b>Full stack</b><span>cost model, including the cloud port fees the vendor quote didn't show</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:8px">
+  <article class="wrap case">
+    <h2>The problem</h2>
+    <p>Production platforms ran in Azure while new Kubernetes environments were growing in AWS, and the two needed to talk to each other. The default answer, IPsec tunnels over the internet, caps throughput per tunnel, adds jitter, and puts cross-cloud traffic on a path nobody controls end to end.</p>
+    <p>The business needed private, predictable bandwidth between clouds, with a cost leadership could trust before signing a term.</p>
+
+    <h2>Constraints</h2>
+    <ul>
+      <li>Two clouds, each with its own private-connectivity product, billing model and provisioning steps.</li>
+      <li>Separate staging and production environments in AWS with very different bandwidth needs.</li>
+      <li>An existing hub-and-spoke design on each side to plug into, without re-architecting either.</li>
+    </ul>
+
+    <h2>Architecture</h2>
+    <figure class="figure">
+      <div class="scroll">
+      <svg viewBox="0 0 760 300" role="img" aria-label="A Megaport cloud router in the middle connects by virtual cross connects to Azure through ExpressRoute, and to AWS production and staging through Direct Connect. The old path, IPsec tunnels over the internet between clouds, is removed.">
+        <path class="cold" d="M90 142 C 200 40, 560 40, 670 72"/>
+        <text class="soft" x="380" y="30" text-anchor="middle">before: IPsec over the internet</text>
+        <path class="bad" d="M372 49 l16 16 M388 49 l-16 16"/>
+        <path class="hot" d="M165 170 L300 170 M460 160 L595 100 M460 180 L595 225"/>
+        <text x="232" y="160" text-anchor="middle" style="fill:var(--accent)">VXC</text>
+        <text x="535" y="118" text-anchor="middle" style="fill:var(--accent)">VXC</text>
+        <text x="535" y="222" text-anchor="middle" style="fill:var(--accent)">VXC</text>
+        <rect class="box" x="300" y="140" width="160" height="60" rx="10" style="stroke:var(--accent);stroke-width:2.5"/>
+        <text x="380" y="166" text-anchor="middle" style="font-weight:600">Megaport MCR</text>
+        <text class="soft" x="380" y="186" text-anchor="middle">BGP</text>
+        <rect class="box" x="15" y="142" width="150" height="56" rx="10"/>
+        <text x="90" y="166" text-anchor="middle">Azure</text><text class="soft" x="90" y="185" text-anchor="middle">ExpressRoute</text>
+        <rect class="box" x="595" y="72" width="150" height="56" rx="10"/>
+        <text x="670" y="96" text-anchor="middle">AWS prod</text><text class="soft" x="670" y="115" text-anchor="middle">Direct Connect</text>
+        <rect class="box" x="595" y="197" width="150" height="56" rx="10"/>
+        <text x="670" y="221" text-anchor="middle">AWS staging</text><text class="soft" x="670" y="240" text-anchor="middle">Direct Connect</text>
+        <text class="soft" x="380" y="282" text-anchor="middle">each cloud keeps its own hub; the MCR only joins them</text>
+      </svg>
+      </div>
+      <figcaption>One cloud router joins the two clouds. Each cloud attaches through its native private-connectivity product, sized independently, and the internet path between clouds goes away.</figcaption>
+    </figure>
+
+    <h2>What I built</h2>
+    <ol>
+      <li><strong>One cloud router, native attachments.</strong> A Megaport Cloud Router with a virtual cross connect to Azure ExpressRoute, separate hosted Direct Connect connections for AWS production and staging behind a Direct Connect gateway.</li>
+      <li><strong>Routing, segmentation and DNS on top.</strong> BGP on the cloud router, attached into each cloud's existing hub so spokes reach each other without redesign, plus the DNS that lets each side resolve the other's private names.</li>
+      <li><strong>Peering location as a design decision.</strong> The ExpressRoute peering location is bound at provisioning, so I placed it in the same metro as the cloud router. That keeps the cross connect metro-local and puts the long haul on Microsoft's backbone, which the circuit price already includes.</li>
+      <li><strong>Right-sized bandwidth per environment.</strong> Production and staging got different connection sizes instead of one oversized pipe.</li>
+    </ol>
+
+    <h2>The cost model</h2>
+    <p>The vendor quote covered the cloud router and cross connects. The real bill has more lines, so I modeled the full stack from published list prices:</p>
+    <ul>
+      <li><strong>AWS bills hosted-connection port hours on top of the partner's charge.</strong> It can be a large share of the true monthly cost, and it's the easiest line to leave out.</li>
+      <li><strong>Metered beat unlimited.</strong> Unlimited ExpressRoute only pays off at petabyte-scale monthly egress, far beyond this workload, so metered was the right choice.</li>
+      <li><strong>The gateway is a range, not a number.</strong> Azure's scalable ExpressRoute gateway is billed per scale unit, so I modeled both the minimum and the size needed to actually fill the circuit.</li>
+    </ul>
+
+    <h2>Results</h2>
+    <ul>
+      <li>Traffic between Azure and AWS moved onto private links instead of the public internet.</li>
+      <li>Bandwidth sized per environment, with room to grow without new tunnels.</li>
+      <li>A cost model built from published list prices, covering the line items the vendor quote left out.</li>
+    </ul>
+
+    <h2>Lessons</h2>
+    <ul>
+      <li>Read "hosted connection" on a quote as "the cloud's port fee is extra" until proven otherwise.</li>
+    </ul>
+
+    <nav class="next" aria-label="More projects">
+      <a href="zero-trust.html"><span>← Previous</span>64 VPNs → one zero-trust client</a>
+      <a class="fwd" href="sd-wan.html"><span>Next →</span>MPLS → SD-WAN</a>
+    </nav>
+  </article>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap"><div><strong>Open to remote cloud network engineering roles.</strong></div><div><a href="https://www.linkedin.com/in/kennyjohnson-cloudnetwork/">LinkedIn</a> · <a href="mailto:kennyj04@gmail.com">kennyj04@gmail.com</a></div></div>
+</footer>
+</body>
+</html>
