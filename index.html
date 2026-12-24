@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenny Johnson portfolio</title>
+<meta name="claude:search" content="A personal portfolio for a senior cloud network engineer. A dark hero with a network map links a data center, AWS, Azure, a Megaport cloud router and a zero-trust broker, followed by headline numbers, four project case studies, skills, experience and certifications. It reads like a developer portfolio or an online résumé.">
+<meta name="description" content="Senior cloud network engineer: Azure, AWS, Megaport multicloud interconnect, zero trust and SD-WAN, with 15+ years in enterprise networking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Kenny Johnson</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Kenny Johnson</h1>
+      <div class="role">senior cloud network engineer · AZ-700 · AWS · Megaport</div>
+      <p>15+ years in enterprise networking. I design how Azure, AWS and on-prem connect, keep cloud-to-cloud traffic on private links rather than the public internet, and I consolidated 64 separate VPNs into a single zero-trust client.</p>
+      <div class="btns">
+        <a class="btn" href="#projects">See the projects</a>
+        <a class="btn ghost" href="Kenny-Johnson-Resume.pdf">Download résumé (PDF)</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="map">
+      <svg viewBox="0 0 600 370" role="img" aria-label="Network map: remote users reach AWS, Azure and the data center through one zero-trust broker, while AWS and Azure are joined privately through a Megaport cloud router. Offices connect to the data center over site-to-site links.">
+        <g class="edge">
+          <path class="zt" d="M90 60 H300"/>
+          <path class="zt" d="M300 60 L500 130"/>
+          <path class="zt" d="M300 60 L500 290"/>
+          <path class="zt" d="M300 60 L100 210"/>
+          <path d="M100 210 V330"/>
+        </g>
+        <path id="p1" class="priv" d="M300 210 L500 130"/>
+        <path id="p2" class="priv" d="M300 210 L500 290"/>
+        <circle class="pkt" r="5"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+        <circle class="pkt" r="5"><animateMotion dur="3s" begin="1.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+        <text class="tag" x="192" y="26" text-anchor="middle" style="fill:var(--glow)">one client</text>
+        <text class="tag" x="408" y="157" text-anchor="middle">VXC</text>
+        <text class="tag" x="408" y="266" text-anchor="middle">VXC</text>
+        <text class="sub" x="112" y="275">site-to-site</text>
+        <g>
+          <rect class="node" x="20" y="36" width="140" height="48" rx="10" stroke="var(--glow)"/>
+          <text x="90" y="65" text-anchor="middle">remote users</text>
+          <rect class="node" x="225" y="36" width="150" height="48" rx="10" stroke="var(--glow)"/>
+          <text x="300" y="57" text-anchor="middle">zero trust</text>
+          <text class="sub" x="300" y="74" text-anchor="middle">Netskope NPA</text>
+          <rect class="node" x="430" y="106" width="140" height="48" rx="10" stroke="var(--sky)"/>
+          <text x="500" y="127" text-anchor="middle">AWS</text>
+          <text class="sub" x="500" y="144" text-anchor="middle">140+ accounts</text>
+          <rect class="node" x="430" y="266" width="140" height="48" rx="10" stroke="var(--sky)"/>
+          <text x="500" y="287" text-anchor="middle">Azure</text>
+          <text class="sub" x="500" y="304" text-anchor="middle">11 subscriptions</text>
+          <rect class="node" x="225" y="186" width="150" height="48" rx="10" stroke="var(--link)"/>
+          <text x="300" y="207" text-anchor="middle">Megaport MCR</text>
+          <text class="sub" x="300" y="224" text-anchor="middle">private backbone</text>
+          <rect class="node" x="30" y="186" width="140" height="48" rx="10" stroke="var(--glow)"/>
+          <text x="100" y="215" text-anchor="middle">data center</text>
+          <rect class="node" x="30" y="306" width="140" height="48" rx="10" stroke="#6A6C78"/>
+          <text x="100" y="335" text-anchor="middle">offices · edge</text>
+        </g>
+      </svg>
+      <figcaption>Green: user access through one zero-trust client. Amber: AWS-to-Azure traffic on private Megaport links.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0" aria-label="Highlights">
+  <div class="wrap stats">
+    <div class="stat"><b>64 → 1</b><span>VPNs consolidated into one zero-trust client</span></div>
+    <div class="stat"><b>140+</b><span>AWS accounts networked</span></div>
+    <div class="stat"><b>11</b><span>Azure subscriptions</span></div>
+    <div class="stat"><b>15+ yrs</b><span>enterprise networking, LAN to multicloud</span></div>
+  </div>
+</section>
+
+<section class="band" id="projects" style="padding-top:8px">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+    <div class="cards">
+      <a class="card" href="projects/zero-trust.html">
+        <span class="kind">Zero trust · remote access</span>
+        <h3>64 VPNs → one zero-trust client</h3>
+        <p>Owned end to end: retiring dozens of legacy VPNs across about a dozen acquired brands, despite heavily overlapping private IP space.</p>
+        <span class="pills"><span class="pill">Netskope NPA</span><span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">on-prem</span></span>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card" href="projects/multicloud-backbone.html">
+        <span class="kind">Multicloud interconnect</span>
+        <h3>Private multicloud backbone</h3>
+        <p>Azure and AWS on private links through a Megaport cloud router, with a cost model that caught the line items most quotes miss.</p>
+        <span class="pills"><span class="pill">Megaport MCR · VXC</span><span class="pill">ExpressRoute</span><span class="pill">Direct Connect</span><span class="pill">BGP</span></span>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card" href="projects/sd-wan.html">
+        <span class="kind">WAN · earlier career</span>
+        <h3>MPLS → SD-WAN for a global distributor</h3>
+        <p>Proposed replacing a 130+ site carrier MPLS network, won approval and funding with a proof of concept, then led the migration to CloudGenix SD-WAN.</p>
+        <span class="pills"><span class="pill">CloudGenix / Prisma SD-WAN</span><span class="pill">MPLS</span><span class="pill">Cisco</span></span>
+        <span class="more">Read the case study →</span>
+      </a>
+      <a class="card" href="projects/aiops.html">
+        <span class="kind">AI-assisted engineering</span>
+        <h3>AIOps: AI-assisted network engineering</h3>
+        <p>Using an AI coding agent as an engineering partner across AWS, Azure, zero-trust and firewall work, inside guardrails: diagnose read-only, pre-flight, approve, change, verify.</p>
+        <span class="pills"><span class="pill">AI agents</span><span class="pill">Python</span><span class="pill">PowerShell</span><span class="pill">OpenTofu</span></span>
+        <span class="more">Read the case study →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill"><h3>Cloud networking</h3><ul><li>Azure hub-and-spoke, NSGs, UDRs</li><li>AWS Transit Gateway, VPC design, security groups</li><li>Hybrid and multicloud routing, segmentation, DNS</li></ul></div>
+      <div class="skill"><h3>Interconnect and WAN</h3><ul><li>Megaport MCR and VXC</li><li>ExpressRoute, Direct Connect</li><li>SD-WAN, MPLS, site-to-site IPsec, BGP</li></ul></div>
+      <div class="skill"><h3>Security and zero trust</h3><ul><li>Netskope Private Access (ZTNA)</li><li>SonicWall, Cisco firewalls</li><li>AWS and Azure native controls, WAF</li></ul></div>
+      <div class="skill"><h3>On-prem and edge</h3><ul><li>Cisco routing and switching</li><li>Wireless: Cisco, Aruba, HP (CWNA)</li><li>Active Directory, DNS, Hyper-V</li></ul></div>
+      <div class="skill"><h3>Automation and AIOps</h3><ul><li>AI-assisted engineering: Claude Code, ChatGPT, Gemini</li><li>Python, PowerShell</li><li>Terraform and OpenTofu (working knowledge)</li><li>AWS SSM, Azure Run Command</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap two">
+    <div>
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="job">
+          <h3>Senior Cloud Network Engineer</h3>
+          <div><span class="org">Multi-brand SaaS company</span> · <span class="when">May 2021 – present · Baton Rouge, LA</span></div>
+          <p>Architect and operate cloud networking across 11 Azure subscriptions and 140+ AWS accounts, supporting several thousand users and devices. Designed the Megaport multicloud backbone and owned the consolidation of 64 VPNs into one zero-trust client.</p>
+        </div>
+        <div class="job">
+          <h3>Senior Network Engineer / Consultant</h3>
+          <div><span class="org">TEKsystems</span> · <span class="when">Sep 2014 – May 2021 · Houston area</span></div>
+          <p>Dedicated engagement with a global industrial distributor. Proposed and led its move from carrier MPLS to SD-WAN; delivered wired and wireless engineering and Cisco firewall security.</p>
+        </div>
+        <div class="job">
+          <h3>Lead Consultant</h3>
+          <div><span class="org">M&amp;S Tech</span> · <span class="when">May 2009 – Sep 2014</span></div>
+          <p>Started in desktop and server support, then moved into network engineering: Cisco routing, switching, wireless and security.</p>
+        </div>
+      </div>
+    </div>
+    <div id="certifications">
+      <h2>Certifications</h2>
+      <div class="certs">
+        <span class="pill">Azure Network Engineer Associate (AZ-700)</span>
+        <span class="pill">CCNA Routing &amp; Switching</span>
+        <span class="pill">CCNA Wireless</span>
+        <span class="pill">CCNA Security</span>
+        <span class="pill">CompTIA Security+</span>
+        <span class="pill">CWNA</span>
+        <span class="pill">CompTIA A+</span>
+        <span class="pill">MCP</span>
+        <span class="pill">Brocade vRouter Engineer (BCVRE)</span>
+      </div>
+      <h2 style="margin-top:32px">Education</h2>
+      <p><strong>University of North Alabama</strong><br>Bachelor of Business Administration (BBA), Computer Information Systems, 2009</p>
+      <p><strong>Baton Rouge Community College</strong><br>Cisco CCNA program, 2012–2013</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div><strong>Open to remote cloud network engineering roles.</strong></div>
+    <div>
+      <a href="https://www.linkedin.com/in/kennyjohnson-cloudnetwork/">LinkedIn</a> ·
+      <a href="mailto:kennyj04@gmail.com">kennyj04@gmail.com</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
